@@ -1,0 +1,1171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Panchtatv Cafe | Savor the Flavor</title>
+  <!-- Font Awesome 6 (free) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <!-- Google Fonts: Poppins + Playfair Display -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #fefae0;
+      color: #2d2d2a;
+      line-height: 1.6;
+    }
+
+    h1, h2, h3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      letter-spacing: -0.02em;
+    }
+
+    .container {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ----- HEADER & NAVIGATION ----- */
+    header {
+      background: #2a4d3e;
+      padding: 18px 0;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.15);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+
+    .header-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .logo-area {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 250px;
+    }
+
+    .logo-placeholder {
+      width: 70px;
+      height: 70px;
+      background: linear-gradient(135deg, #e9b171, #f7dba7);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 36px;
+      font-weight: 700;
+      color: #2a4d3e;
+      border: 4px solid #f7dba7;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.25);
+      font-family: 'Playfair Display', serif;
+      transition: 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .logo-placeholder:hover {
+      transform: scale(1.12) rotate(-5deg);
+      box-shadow: 0 8px 20px rgba(233, 177, 113, 0.5);
+    }
+
+    .logo-text {
+      color: #f7dba7;
+      font-size: 1.3rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+    .logo-text span {
+      font-weight: 400;
+      font-size: 0.75rem;
+      color: #e0b781;
+      display: block;
+      line-height: 1.3;
+      letter-spacing: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: #f7dba7;
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 1rem;
+      transition: all 0.3s ease;
+      border-bottom: 2px solid transparent;
+      padding-bottom: 5px;
+      position: relative;
+    }
+
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: -2px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: #e9b171;
+      transition: width 0.3s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .nav-links a:hover {
+      color: #fff;
+    }
+
+    /* Hamburger Menu */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      cursor: pointer;
+      gap: 6px;
+    }
+
+    .hamburger span {
+      width: 25px;
+      height: 3px;
+      background: #f7dba7;
+      border-radius: 3px;
+      transition: all 0.3s ease;
+    }
+
+    .hamburger.active span:nth-child(1) {
+      transform: rotate(45deg) translate(8px, 8px);
+    }
+
+    .hamburger.active span:nth-child(2) {
+      opacity: 0;
+    }
+
+    .hamburger.active span:nth-child(3) {
+      transform: rotate(-45deg) translate(7px, -7px);
+    }
+
+    /* ----- HERO SECTION ----- */
+    .hero {
+      background: linear-gradient(rgba(42, 77, 62, 0.85), rgba(42, 77, 62, 0.9)), url('https://images.pexels.com/photos/958545/pexels-photo-958545.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2') center/cover no-repeat;
+      padding: 100px 0 90px;
+      color: white;
+      text-align: center;
+      border-bottom: 8px solid #e9b171;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      line-height: 1.2;
+      text-shadow: 0 5px 15px rgba(0,0,0,0.3);
+      margin-bottom: 20px;
+      animation: slideInDown 0.8s ease-out;
+    }
+
+    @keyframes slideInDown {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero h1 i {
+      color: #e9b171;
+      margin: 0 10px;
+    }
+
+    .tagline {
+      font-size: 1.5rem;
+      font-weight: 300;
+      letter-spacing: 1px;
+      background: rgba(233, 177, 113, 0.3);
+      display: inline-block;
+      padding: 15px 40px;
+      border-radius: 60px;
+      backdrop-filter: blur(5px);
+      margin: 20px 0;
+      font-family: 'Playfair Display', serif;
+      animation: slideInUp 0.8s ease-out 0.2s both;
+    }
+
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .hero p {
+      max-width: 700px;
+      margin: 30px auto 0;
+      font-size: 1.1rem;
+      animation: slideInUp 0.8s ease-out 0.4s both;
+    }
+
+    .cta-button {
+      display: inline-block;
+      background: #e9b171;
+      color: #2a4d3e;
+      padding: 15px 40px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      margin-top: 30px;
+      transition: all 0.3s ease;
+      animation: slideInUp 0.8s ease-out 0.6s both;
+      border: 2px solid #e9b171;
+    }
+
+    .cta-button:hover {
+      background: transparent;
+      color: #e9b171;
+      transform: translateY(-3px);
+      box-shadow: 0 10px 25px rgba(233, 177, 113, 0.4);
+    }
+
+    /* ----- SECTION TITLES ----- */
+    .section-title {
+      font-size: 2.5rem;
+      text-align: center;
+      margin: 70px 0 40px;
+      position: relative;
+      color: #2a4d3e;
+    }
+
+    .section-title:after {
+      content: '';
+      display: block;
+      width: 100px;
+      height: 4px;
+      background: linear-gradient(90deg, #e9b171, #b4532a);
+      margin: 20px auto 0;
+      border-radius: 4px;
+    }
+
+    /* ----- CAFE GALLERY ----- */
+    .cafe-gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      margin: 50px 0 70px;
+    }
+
+    .gallery-item {
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+      transition: all 0.4s ease;
+      height: 240px;
+      position: relative;
+      cursor: pointer;
+    }
+
+    .gallery-item::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(42, 77, 62, 0);
+      transition: background 0.4s ease;
+      z-index: 1;
+    }
+
+    .gallery-item:hover::before {
+      background: rgba(42, 77, 62, 0.3);
+    }
+
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.6s ease;
+      display: block;
+    }
+
+    .gallery-item:hover img {
+      transform: scale(1.12);
+    }
+
+    /* ----- MENU SECTION ----- */
+    .menu-section {
+      background: #fffcf2;
+      border-radius: 40px;
+      padding: 60px 30px;
+      margin: 50px 0;
+      box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+    }
+
+    .category-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 15px;
+      justify-content: center;
+      margin-bottom: 50px;
+    }
+
+    .cat-btn {
+      background: white;
+      border: 2px solid #2a4d3e;
+      padding: 12px 30px;
+      font-size: 1rem;
+      font-weight: 600;
+      border-radius: 40px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      color: #2a4d3e;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cat-btn::before {
+      content: '';
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 0;
+      height: 0;
+      background: #2a4d3e;
+      border-radius: 50%;
+      transform: translate(-50%, -50%);
+      transition: width 0.6s, height 0.6s;
+      z-index: -1;
+    }
+
+    .cat-btn:hover::before {
+      width: 300px;
+      height: 300px;
+    }
+
+    .cat-btn.active, .cat-btn:hover {
+      background: #2a4d3e;
+      color: #f7dba7;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 25px;
+      justify-items: center;
+      width: 100%;
+    }
+
+    .menu-item {
+      background: white;
+      border-radius: 25px;
+      padding: 20px;
+      box-shadow: 0 12px 25px rgba(0,0,0,0.08);
+      transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      border: 2px solid transparent;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      width: 100%;
+      max-width: 320px;
+    }
+
+    .menu-item:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 25px 50px rgba(42, 77, 62, 0.2);
+      border-color: #e9b171;
+    }
+
+    .item-img {
+      width: 100%;
+      height: 200px;
+      background: #f4ead8;
+      border-radius: 18px;
+      overflow: hidden;
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .item-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.5s ease;
+    }
+
+    .menu-item:hover .item-img img {
+      transform: scale(1.08);
+    }
+
+    .item-name {
+      font-size: 1.4rem;
+      font-weight: 700;
+      margin: 10px 0 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: start;
+      gap: 10px;
+    }
+
+    .item-price {
+      color: #b4532a;
+      font-weight: 700;
+      font-size: 1.2rem;
+      white-space: nowrap;
+    }
+
+    .item-desc {
+      color: #6f6f6a;
+      font-size: 0.95rem;
+      margin: 10px 0 15px;
+      font-weight: 400;
+      flex-grow: 1;
+    }
+
+    .veg-badge {
+      align-self: flex-start;
+      background: linear-gradient(135deg, #2a4d3e, #1e3b2f);
+      color: white;
+      font-size: 0.75rem;
+      padding: 6px 14px;
+      border-radius: 30px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .veg-badge::before {
+      content: '🌱';
+    }
+
+    /* ----- CONTACT & INFO SECTION ----- */
+    .contact-block {
+      background: linear-gradient(135deg, #2a4d3e, #1e3b2f);
+      color: #fefae0;
+      padding: 80px 0;
+      margin-top: 70px;
+      box-shadow: inset 0 10px 30px rgba(0,0,0,0.2);
+    }
+
+    .contact-flex {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 30px;
+      justify-content: center;
+    }
+
+    .info-card {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(10px);
+      padding: 40px;
+      border-radius: 25px;
+      flex: 1 1 300px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: all 0.4s ease;
+      text-align: center;
+    }
+
+    .info-card:hover {
+      transform: translateY(-10px);
+      background: rgba(255, 255, 255, 0.1);
+      border-color: rgba(233, 177, 113, 0.3);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+
+    .info-card i {
+      color: #e9b171;
+      font-size: 3rem;
+      margin-bottom: 25px;
+      transition: transform 0.3s ease;
+    }
+
+    .info-card:hover i {
+      transform: scale(1.15);
+    }
+
+    .info-card h3 {
+      font-size: 1.8rem;
+      margin-bottom: 20px;
+      color: #f7dba7;
+    }
+
+    .info-card p {
+      margin-bottom: 15px;
+      line-height: 1.8;
+      font-size: 0.95rem;
+    }
+
+    .founders {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin: 20px 0;
+    }
+
+    .founders a {
+      color: #f7dba7;
+      text-decoration: none;
+      font-weight: 600;
+      background: rgba(233, 177, 113, 0.2);
+      padding: 12px 20px;
+      border-radius: 40px;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(233, 177, 113, 0.3);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .founders a:hover {
+      background: #e9b171;
+      color: #1e3b2f;
+      transform: translateX(5px);
+      border-color: #e9b171;
+    }
+
+    .founders i {
+      font-size: 1.1rem;
+    }
+
+    .social-insta {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(135deg, #d14b4b, #c93a3a);
+      color: white;
+      padding: 15px 35px;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      margin-top: 25px;
+      text-decoration: none;
+      font-weight: 600;
+      transition: all 0.3s ease;
+      border: 2px solid transparent;
+    }
+
+    .social-insta:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 35px rgba(209, 75, 75, 0.4);
+      border-color: #f7dba7;
+    }
+
+    /* ----- FOOTER ----- */
+    footer {
+      background: #0f1f1a;
+      color: #aab8b0;
+      text-align: center;
+      padding: 40px 20px;
+      font-size: 0.95rem;
+      border-top: 2px solid #2a4d3e;
+    }
+
+    footer p {
+      margin: 10px 0;
+    }
+
+    footer a {
+      color: #e9b171;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+      color: #f7dba7;
+    }
+
+    /* ----- RESPONSIVE DESIGN ----- */
+    @media (max-width: 768px) {
+      .container {
+        padding: 0 15px;
+      }
+
+      .header-flex {
+        flex-direction: column;
+        gap: 15px;
+      }
+
+      .logo-text {
+        font-size: 1.3rem;
+      }
+
+      .nav-links {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: #1e3b2f;
+        flex-direction: column;
+        gap: 0;
+        width: 100%;
+        box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+      }
+
+      .nav-links.active {
+        display: flex;
+      }
+
+      .nav-links a {
+        padding: 15px 20px;
+        border-bottom: 1px solid rgba(247, 219, 167, 0.1);
+        margin: 0;
+      }
+
+      .nav-links a::after {
+        display: none;
+      }
+
+      .nav-links a:hover {
+        background: rgba(233, 177, 113, 0.1);
+      }
+
+      .hamburger {
+        display: flex;
+      }
+
+      .hero {
+        padding: 60px 0 50px;
+      }
+
+      .hero h1 {
+        font-size: 2.3rem;
+      }
+
+      .tagline {
+        font-size: 1.2rem;
+        padding: 12px 30px;
+      }
+
+      .hero p {
+        font-size: 1rem;
+      }
+
+      .cta-button {
+        padding: 12px 30px;
+        font-size: 0.95rem;
+      }
+
+      .section-title {
+        font-size: 2rem;
+        margin: 50px 0 30px;
+      }
+
+      .cafe-gallery {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+      }
+
+      .gallery-item {
+        height: 200px;
+      }
+
+      .menu-section {
+        padding: 40px 20px;
+      }
+
+      .category-tabs {
+        gap: 10px;
+      }
+
+      .cat-btn {
+        padding: 10px 20px;
+        font-size: 0.95rem;
+      }
+
+      .menu-grid {
+        grid-template-columns: 1fr;
+        gap: 20px;
+      }
+
+      .menu-item {
+        padding: 20px;
+      }
+
+      .item-img {
+        height: 160px;
+      }
+
+      .item-name {
+        font-size: 1.2rem;
+      }
+
+      .contact-block {
+        padding: 60px 0;
+      }
+
+      .contact-flex {
+        flex-direction: column;
+        gap: 25px;
+      }
+
+      .info-card {
+        flex: 1 1 100%;
+      }
+
+      .info-card i {
+        font-size: 2.5rem;
+      }
+
+      .info-card h3 {
+        font-size: 1.5rem;
+      }
+
+      .founders {
+        flex-wrap: wrap;
+      }
+
+      .founders a {
+        flex: 1 1 auto;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .logo-area {
+        gap: 10px;
+      }
+
+      .logo-placeholder {
+        width: 50px;
+        height: 50px;
+        font-size: 24px;
+      }
+
+      .logo-text {
+        font-size: 1.1rem;
+      }
+
+      .logo-text span {
+        font-size: 0.75rem;
+      }
+
+      .hero {
+        padding: 40px 0 30px;
+      }
+
+      .hero h1 {
+        font-size: 1.8rem;
+      }
+
+      .tagline {
+        font-size: 1rem;
+        padding: 10px 20px;
+      }
+
+      .hero p {
+        font-size: 0.95rem;
+      }
+
+      .section-title {
+        font-size: 1.8rem;
+        margin: 40px 0 25px;
+      }
+
+      .section-title:after {
+        width: 80px;
+      }
+
+      .cafe-gallery {
+        grid-template-columns: 1fr;
+        gap: 15px;
+      }
+
+      .gallery-item {
+        height: 180px;
+      }
+
+      .menu-section {
+        padding: 30px 15px;
+        border-radius: 25px;
+      }
+
+      .cat-btn {
+        padding: 8px 16px;
+        font-size: 0.9rem;
+      }
+
+      .menu-item {
+        padding: 15px;
+      }
+
+      .item-img {
+        height: 140px;
+        margin-bottom: 15px;
+      }
+
+      .item-name {
+        font-size: 1.1rem;
+      }
+
+      .item-price {
+        font-size: 1.1rem;
+      }
+
+      .item-desc {
+        font-size: 0.9rem;
+      }
+
+      .veg-badge {
+        font-size: 0.7rem;
+        padding: 5px 10px;
+      }
+
+      .contact-block {
+        padding: 40px 0;
+      }
+
+      .info-card {
+        padding: 25px 20px;
+      }
+
+      .info-card i {
+        font-size: 2rem;
+      }
+
+      .info-card h3 {
+        font-size: 1.3rem;
+      }
+
+      .info-card p {
+        font-size: 0.9rem;
+      }
+
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container header-flex">
+      <div class="logo-area">
+        <div class="logo-placeholder">पंच</div>
+        <div class="logo-text">The Panchtatv Cafe <span>savor the flavor</span></div>
+      </div>
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+      <nav class="nav-links" id="navLinks">
+        <a href="#home">Home</a>
+        <a href="#gallery">Gallery</a>
+        <a href="#menu">Menu</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero" id="home">
+    <div class="container">
+      <h1><i class="fas fa-leaf"></i> पंचतत्व <i class="fas fa-leaf"></i> PANCHTATV</h1>
+      <div class="tagline">Savor the Flavor with Panchtatv Cafe!</div>
+      <p>Your Go-To Destination for Delicious Pizzas, Burgers, Pastas & more — 100% Vegetarian</p>
+      <a href="#menu" class="cta-button"><i class="fas fa-utensils"></i> Explore Menu</a>
+    </div>
+  </section>
+
+  <div class="container">
+    <section id="gallery">
+      <h2 class="section-title"><i class="fas fa-image"></i> Cafe Vibes</h2>
+      <div class="cafe-gallery">
+        <div class="gallery-item"><img src="https://images.pexels.com/photos/260922/pexels-photo-260922.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="cafe interior demo"></div>
+        <div class="gallery-item"><img src="https://images.pexels.com/photos/827524/pexels-photo-827524.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="coffee shop demo"></div>
+        <div class="gallery-item"><img src="https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=1260&h=750&dpr=2" alt="cafe seating demo"></div>
+      </div>
+    </section>
+  </div>
+
+  <div id="menu" class="container menu-section">
+    <h2 class="section-title"><i class="fas fa-book-open"></i> Our Menu</h2>
+    <div class="category-tabs">
+      <span class="cat-btn active" data-filter="all"><i class="fas fa-list"></i> ALL</span>
+      <span class="cat-btn" data-filter="combos"><i class="fas fa-box"></i> COMBOS</span>
+      <span class="cat-btn" data-filter="pizza"><i class="fas fa-pizza-slice"></i> PIZZA</span>
+      <span class="cat-btn" data-filter="pasta"><i class="fas fa-utensils"></i> PASTA</span>
+      <span class="cat-btn" data-filter="burgers"><i class="fas fa-hamburger"></i> BURGERS</span>
+      <span class="cat-btn" data-filter="sandwiches"><i class="fas fa-sandwich"></i> SANDWICHES</span>
+      <span class="cat-btn" data-filter="snacks"><i class="fas fa-cookie"></i> SNACKS</span>
+      <span class="cat-btn" data-filter="wraps"><i class="fas fa-leaf"></i> WRAPS</span>
+      <span class="cat-btn" data-filter="momos"><i class="fas fa-dumplings"></i> MOMOS</span>
+      <span class="cat-btn" data-filter="drinks"><i class="fas fa-mug-hot"></i> DRINKS</span>
+    </div>
+
+    <div class="menu-grid">
+      <!-- COMBOS SECTION -->
+      <div class="menu-item" data-category="combos"><div class="item-img"><img src="https://images.pexels.com/photos/1639562/pexels-photo-1639562.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Mini Meal Combo"></div><div class="item-name">Mini Meal Combo <span class="item-price">₹220</span></div><div class="item-desc">Cheese Corn Burger + Classical French Fries</div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="combos"><div class="item-img"><img src="https://images.pexels.com/photos/1844574/pexels-photo-1844574.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Value Combo"></div><div class="item-name">Value Combo <span class="item-price">₹250</span></div><div class="item-desc">Veg Burger + Veg Paneer Makhani Sandwich</div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="combos"><div class="item-img"><img src="https://images.pexels.com/photos/2282533/pexels-photo-2282533.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Panchtatv Value Combo"></div><div class="item-name">Panchtatv Value Combo <span class="item-price">₹280</span></div><div class="item-desc">Panchtatv Special Burger + Peri Peri Fries</div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="combos"><div class="item-img"><img src="https://images.pexels.com/photos/2398220/pexels-photo-2398220.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Pizza Combo"></div><div class="item-name">Pizza Combo <span class="item-price">₹480</span></div><div class="item-desc">Deluxe Pizza (7") + Mexican Green Pizza (7")</div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="combos"><div class="item-img"><img src="https://images.pexels.com/photos/825661/pexels-photo-825661.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Large Pizza Combo"></div><div class="item-name">Large Pizza Combo <span class="item-price">₹1150</span></div><div class="item-desc">Tandoori Pizza + Black & White Pizza (12")</div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="combos"><div class="item-img"><img src="https://images.pexels.com/photos/1146760/pexels-photo-1146760.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Panchtatv Special Combo"></div><div class="item-name">Panchtatv Special Combo <span class="item-price">₹1450</span></div><div class="item-desc">Panchtatv Pizza + Spicy Paneer Pizza + Fries + Spiral</div><div class="veg-badge">VEG</div></div>
+
+      <!-- PIZZA SECTION -->
+      <div class="menu-item" data-category="pizza"><div class="item-img"><img src="https://images.pexels.com/photos/1653877/pexels-photo-1653877.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Tomato Pizza"></div><div class="item-name">Tomato Pizza <span class="item-price">₹115</span></div><div class="item-desc">Regular 7"</div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="pizza"><div class="item-img"><img src="https://images.pexels.com/photos/1260968/pexels-photo-1260968.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Onion Pizza"></div><div class="item-name">Onion Pizza <span class="item-price">₹120</span></div><div class="item-desc">Regular 7"</div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="pizza"><div class="item-img"><img src="https://images.pexels.com/photos/1435907/pexels-photo-1435907.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Capsicum Pizza"></div><div class="item-name">Capsicum Pizza <span class="item-price">₹119</span></div><div class="item-desc">Regular 7"</div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="pizza"><div class="item-img"><img src="https://images.pexels.com/photos/3776946/pexels-photo-3776946.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Sweet Corn Pizza"></div><div class="item-name">Sweet Corn Pizza <span class="item-price">₹119</span></div><div class="item-desc">Regular 7"</div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="pizza"><div class="item-img"><img src="https://images.pexels.com/photos/699953/pexels-photo-699953.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Paneer Pizza"></div><div class="item-name">Paneer Pizza <span class="item-price">₹200</span></div><div class="item-desc">Regular 7"</div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="pizza"><div class="item-img"><img src="https://images.pexels.com/photos/2630413/pexels-photo-2630413.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Margherita"></div><div class="item-name">Margherita Pizza <span class="item-price">₹159</span></div><div class="item-desc">Regular 7"</div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="pizza"><div class="item-img"><img src="https://images.pexels.com/photos/1307755/pexels-photo-1307755.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Double Cheese Margherita"></div><div class="item-name">Double Cheese Margherita <span class="item-price">₹180</span></div><div class="item-desc">Regular 7"</div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="pizza"><div class="item-img"><img src="https://images.pexels.com/photos/3552832/pexels-photo-3552832.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Cheese Mushroom Pizza"></div><div class="item-name">Cheese Mushroom Pizza <span class="item-price">₹180</span></div><div class="item-desc">Regular 7"</div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="pizza"><div class="item-img"><img src="https://images.pexels.com/photos/2398220/pexels-photo-2398220.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Spicy Paneer Pizza"></div><div class="item-name">Spicy Paneer Pizza <span class="item-price">₹250</span></div><div class="item-desc">Capsicum + Paneer</div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="pizza"><div class="item-img"><img src="https://images.pexels.com/photos/1092730/pexels-photo-1092730.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Fresh Farm Pizza"></div><div class="item-name">Fresh Farm Pizza <span class="item-price">₹250</span></div><div class="item-desc">Onion + Capsicum + Corn + Mushroom</div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="pizza"><div class="item-img"><img src="https://images.pexels.com/photos/2619967/pexels-photo-2619967.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Makhani Pizza"></div><div class="item-name">Makhani Pizza <span class="item-price">₹250</span></div><div class="item-desc">Capsicum + Paneer + Makhani Sauce</div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="pizza"><div class="item-img"><img src="https://images.pexels.com/photos/1410675/pexels-photo-1410675.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Tandoori Pizza"></div><div class="item-name">Tandoori Pizza <span class="item-price">₹250</span></div><div class="item-desc">Onion + Capsicum + Red Paprika + Mushroom</div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="pizza"><div class="item-img"><img src="https://images.pexels.com/photos/315755/pexels-photo-315755.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Mexican Green Pizza"></div><div class="item-name">Mexican Green Pizza <span class="item-price">₹250</span></div><div class="item-desc">Jalapeno + Red Paprika + Extra Cheese</div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="pizza"><div class="item-img"><img src="https://images.pexels.com/photos/1126359/pexels-photo-1126359.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Black and White Pizza"></div><div class="item-name">Black & White Pizza <span class="item-price">₹250</span></div><div class="item-desc">Jalapeno + Black Olives + Corn</div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="pizza"><div class="item-img"><img src="https://images.pexels.com/photos/3621767/pexels-photo-3621767.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Peri Peri Pizza"></div><div class="item-name">Peri Peri Pizza <span class="item-price">₹250</span></div><div class="item-desc">Onion + Capsicum + Red Paprika + Peri Peri Sauce</div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="pizza"><div class="item-img"><img src="https://images.pexels.com/photos/1092730/pexels-photo-1092730.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Deluxe Pizza"></div><div class="item-name">Deluxe Pizza <span class="item-price">₹250</span></div><div class="item-desc">Corn + Onion + Capsicum + Mushroom + Paneer</div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="pizza"><div class="item-img"><img src="https://images.pexels.com/photos/2744697/pexels-photo-2744697.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Star Fish Pizza"></div><div class="item-name">Star Fish Pizza (Medium) <span class="item-price">₹400</span></div><div class="item-desc">Capsicum + Sweet Corn + Black Olives</div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="pizza"><div class="item-img"><img src="https://images.pexels.com/photos/315755/pexels-photo-315755.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Panchtatv Special Pizza"></div><div class="item-name">Panchtatv Special Pizza <span class="item-price">₹755</span></div><div class="item-desc">Large 12" - Premium Veggie Loaded</div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="pizza"><div class="item-img"><img src="https://images.pexels.com/photos/3621767/pexels-photo-3621767.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Spicy Paneer Pizza Medium"></div><div class="item-name">Spicy Paneer Pizza (Medium) <span class="item-price">₹450</span></div><div class="item-desc">Red Paprika + Capsicum + Paneer 9"</div><div class="veg-badge">VEG</div></div>
+
+      <!-- PASTA SECTION -->
+      <div class="menu-item" data-category="pasta"><div class="item-img"><img src="https://images.pexels.com/photos/1279330/pexels-photo-1279330.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Red Sauce Pasta"></div><div class="item-name">Red Sauce Pasta <span class="item-price">₹180</span></div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="pasta"><div class="item-img"><img src="https://images.pexels.com/photos/1410675/pexels-photo-1410675.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Tandoori Sauce Pasta"></div><div class="item-name">Tandoori Sauce Pasta <span class="item-price">₹180</span></div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="pasta"><div class="item-img"><img src="https://images.pexels.com/photos/2619967/pexels-photo-2619967.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Makhani Sauce Pasta"></div><div class="item-name">Makhani Sauce Pasta <span class="item-price">₹180</span></div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="pasta"><div class="item-img"><img src="https://images.pexels.com/photos/1527603/pexels-photo-1527603.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Creamy White Sauce Pasta"></div><div class="item-name">Creamy White Sauce Pasta <span class="item-price">₹180</span></div><div class="veg-badge">VEG</div></div>
+
+      <!-- BURGERS SECTION -->
+      <div class="menu-item" data-category="burgers"><div class="item-img"><img src="https://images.pexels.com/photos/1092730/pexels-photo-1092730.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Amul Bun Burger"></div><div class="item-name">Amul Bun Burger <span class="item-price">₹35</span></div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="burgers"><div class="item-img"><img src="https://images.pexels.com/photos/1639557/pexels-photo-1639557.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Veg Burger"></div><div class="item-name">Veg Burger <span class="item-price">₹85</span></div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="burgers"><div class="item-img"><img src="https://images.pexels.com/photos/1410675/pexels-photo-1410675.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Tandoori Burger"></div><div class="item-name">Tandoori Burger <span class="item-price">₹100</span></div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="burgers"><div class="item-img"><img src="https://images.pexels.com/photos/2282533/pexels-photo-2282533.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Schezwan Burger"></div><div class="item-name">Schezwan Burger <span class="item-price">₹100</span></div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="burgers"><div class="item-img"><img src="https://images.pexels.com/photos/1639562/pexels-photo-1639562.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Cheese Loaded Veg Burger"></div><div class="item-name">Cheese Loaded Veg Burger <span class="item-price">₹140</span></div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="burgers"><div class="item-img"><img src="https://images.pexels.com/photos/4109138/pexels-photo-4109138.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Cheese Corn Burger"></div><div class="item-name">Cheese Corn Burger <span class="item-price">₹140</span></div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="burgers"><div class="item-img"><img src="https://images.pexels.com/photos/3407906/pexels-photo-3407906.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Paneer Burger"></div><div class="item-name">Paneer Burger <span class="item-price">₹150</span></div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="burgers"><div class="item-img"><img src="https://images.pexels.com/photos/3621767/pexels-photo-3621767.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Schezwan Paneer Burger"></div><div class="item-name">Schezwan Paneer Burger <span class="item-price">₹170</span></div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="burgers"><div class="item-img"><img src="https://images.pexels.com/photos/1410675/pexels-photo-1410675.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Tandoori Paneer Burger"></div><div class="item-name">Tandoori Paneer Burger <span class="item-price">₹170</span></div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="burgers"><div class="item-img"><img src="https://images.pexels.com/photos/1639562/pexels-photo-1639562.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Panchtatv Special Burger"></div><div class="item-name">Panchtatv Special Burger <span class="item-price">₹200</span></div><div class="item-desc">Premium Burger Special</div><div class="veg-badge">VEG</div></div>
+
+      <!-- SANDWICHES SECTION -->
+      <div class="menu-item" data-category="sandwiches"><div class="item-img"><img src="https://images.pexels.com/photos/3621767/pexels-photo-3621767.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Veg Sandwich"></div><div class="item-name">Veg Sandwich <span class="item-price">₹120</span></div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="sandwiches"><div class="item-img"><img src="https://images.pexels.com/photos/1410675/pexels-photo-1410675.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Tandoori Sauce Sandwich"></div><div class="item-name">Tandoori Sauce Sandwich <span class="item-price">₹145</span></div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="sandwiches"><div class="item-img"><img src="https://images.pexels.com/photos/2282533/pexels-photo-2282533.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Schezwan Sandwich"></div><div class="item-name">Schezwan Sandwich <span class="item-price">₹145</span></div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="sandwiches"><div class="item-img"><img src="https://images.pexels.com/photos/2619967/pexels-photo-2619967.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Veg Paneer Makhani Sandwich"></div><div class="item-name">Veg Paneer Makhani Sandwich <span class="item-price">₹160</span></div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="sandwiches"><div class="item-img"><img src="https://images.pexels.com/photos/1639562/pexels-photo-1639562.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Cheese Corn Sandwich"></div><div class="item-name">Cheese Corn Sandwich <span class="item-price">₹200</span></div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="sandwiches"><div class="item-img"><img src="https://images.pexels.com/photos/3621767/pexels-photo-3621767.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Chocolate Sandwich"></div><div class="item-name">Chocolate Sandwich <span class="item-price">₹150</span></div><div class="veg-badge">VEG</div></div>
+
+      <!-- SNACKS SECTION -->
+      <div class="menu-item" data-category="snacks"><div class="item-img"><img src="https://images.pexels.com/photos/1583884/pexels-photo-1583884.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Classical French Fries"></div><div class="item-name">Classical French Fries <span class="item-price">₹80</span></div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="snacks"><div class="item-img"><img src="https://images.pexels.com/photos/1893556/pexels-photo-1893556.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Peri Peri Fries"></div><div class="item-name">Peri Peri Fries <span class="item-price">₹100</span></div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="snacks"><div class="item-img"><img src="https://images.pexels.com/photos/3763146/pexels-photo-3763146.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Tandoori Sauce Fries"></div><div class="item-name">Tandoori Sauce Fries <span class="item-price">₹120</span></div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="snacks"><div class="item-img"><img src="https://images.pexels.com/photos/1092730/pexels-photo-1092730.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Cheese Loaded Fries"></div><div class="item-name">Cheese Loaded Fries <span class="item-price">₹130</span></div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="snacks"><div class="item-img"><img src="https://images.pexels.com/photos/2092938/pexels-photo-2092938.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Potato Spiral"></div><div class="item-name">Potato Spiral <span class="item-price">₹80</span></div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="snacks"><div class="item-img"><img src="https://images.pexels.com/photos/3621767/pexels-photo-3621767.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Kurkure Potato Spiral"></div><div class="item-name">Kurkure Potato Spiral <span class="item-price">₹100</span></div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="snacks"><div class="item-img"><img src="https://images.pexels.com/photos/1092730/pexels-photo-1092730.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Cheese Loaded Spiral"></div><div class="item-name">Cheese Loaded Spiral <span class="item-price">₹120</span></div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="snacks"><div class="item-img"><img src="https://images.pexels.com/photos/1893556/pexels-photo-1893556.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Kurkure Cheese Spiral"></div><div class="item-name">Kurkure Cheese Loaded Spiral <span class="item-price">₹130</span></div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="snacks"><div class="item-img"><img src="https://images.pexels.com/photos/315755/pexels-photo-315755.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Cheese Garlic Bread"></div><div class="item-name">Cheese Garlic Bread <span class="item-price">₹100</span></div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="snacks"><div class="item-img"><img src="https://images.pexels.com/photos/1410675/pexels-photo-1410675.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Veg Loaded Garlic Bread"></div><div class="item-name">Veg Loaded Garlic Bread <span class="item-price">₹145</span></div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="snacks"><div class="item-img"><img src="https://images.pexels.com/photos/2619967/pexels-photo-2619967.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Cheese Corn Garlic Bread"></div><div class="item-name">Cheese Corn Garlic Bread <span class="item-price">₹160</span></div><div class="veg-badge">VEG</div></div>
+
+      <!-- WRAPS SECTION -->
+      <div class="menu-item" data-category="wraps"><div class="item-img"><img src="https://images.pexels.com/photos/3621767/pexels-photo-3621767.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Veg Wrap"></div><div class="item-name">Veg Wrap <span class="item-price">₹100</span></div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="wraps"><div class="item-img"><img src="https://images.pexels.com/photos/1092730/pexels-photo-1092730.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Aloo Tikki Wrap"></div><div class="item-name">Aloo Tikki Wrap <span class="item-price">₹130</span></div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="wraps"><div class="item-img"><img src="https://images.pexels.com/photos/1410675/pexels-photo-1410675.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Tandoori Wrap"></div><div class="item-name">Tandoori Wrap <span class="item-price">₹130</span></div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="wraps"><div class="item-img"><img src="https://images.pexels.com/photos/2282533/pexels-photo-2282533.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Schezwan Wrap"></div><div class="item-name">Schezwan Wrap <span class="item-price">₹150</span></div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="wraps"><div class="item-img"><img src="https://images.pexels.com/photos/2619967/pexels-photo-2619967.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Paneer Wrap"></div><div class="item-name">Paneer Wrap <span class="item-price">₹170</span></div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="wraps"><div class="item-img"><img src="https://images.pexels.com/photos/1639562/pexels-photo-1639562.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Veg Cheese Corn Wrap"></div><div class="item-name">Veg Cheese Corn Wrap <span class="item-price">₹200</span></div><div class="veg-badge">VEG</div></div>
+
+      <!-- MOMOS SECTION -->
+      <div class="menu-item" data-category="momos"><div class="item-img"><img src="https://images.pexels.com/photos/5554286/pexels-photo-5554286.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Veg Steamed Momos"></div><div class="item-name">Veg Steamed Momos <span class="item-price">₹100</span></div><div class="item-desc">8 pieces</div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="momos"><div class="item-img"><img src="https://images.pexels.com/photos/5554290/pexels-photo-5554290.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Veg Fried Momos"></div><div class="item-name">Veg Fried Momos <span class="item-price">₹130</span></div><div class="item-desc">8 pieces</div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="momos"><div class="item-img"><img src="https://images.pexels.com/photos/5554286/pexels-photo-5554286.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Veg Kurkure Momos"></div><div class="item-name">Veg Kurkure Momos <span class="item-price">₹150</span></div><div class="item-desc">8 pieces</div><div class="veg-badge">VEG</div></div>
+
+      <!-- DRINKS SECTION -->
+      <div class="menu-item" data-category="drinks"><div class="item-img"><img src="https://images.pexels.com/photos/3124181/pexels-photo-3124181.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Regular Cold Coffee"></div><div class="item-name">Regular Cold Coffee <span class="item-price">₹110</span></div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="drinks"><div class="item-img"><img src="https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Chocolate Cold Coffee"></div><div class="item-name">Chocolate Cold Coffee <span class="item-price">₹120</span></div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="drinks"><div class="item-img"><img src="https://images.pexels.com/photos/821365/pexels-photo-821365.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Caramel Cold Coffee"></div><div class="item-name">Caramel Cold Coffee <span class="item-price">₹120</span></div><div class="veg-badge">VEG</div></div>
+      
+      <div class="menu-item" data-category="drinks"><div class="item-img"><img src="https://images.pexels.com/photos/312418/pexels-photo-312418.jpeg?auto=compress&cs=tinysrgb&w=400&h=300&dpr=2" alt="Hazelnut Cold Coffee"></div><div class="item-name">Hazelnut Cold Coffee <span class="item-price">₹120</span></div><div class="veg-badge">VEG</div></div>
+    </div>
+    <p style="text-align: center; margin: 35px 0 0; font-style: italic;"><i class="fas fa-info-circle"></i> Complete menu with all categories | Order online or visit our cafe!</p>
+  </div>
+
+  <div id="contact" class="contact-block">
+    <div class="container contact-flex">
+      <div class="info-card">
+        <i class="fas fa-map-marker-alt"></i>
+        <h3>📍 Visit Us</h3>
+        <p><strong>The Panchtatv Cafe</strong><br>Sahni Complex, Rajgarh Rd,<br>Kotla Nala, Solan,<br>Himachal Pradesh - 173212</p>
+        <p style="margin-top: 15px; font-size: 1.1rem;"><i class="fas fa-phone" style="color: #e9b171; margin-right: 8px;"></i><strong>+91 98161 00234</strong></p>
+        <p style="margin-top: 15px;"><i class="fab fa-instagram" style="color: #e9b171; margin-right: 8px;"></i> <a href="https://www.instagram.com/the_panchtatv_cafe/?hl=en" target="_blank" style="color: #f7dba7; text-decoration: none; font-weight: 600;">@the_panchtatv_cafe</a></p>
+      </div>
+      <div class="info-card">
+        <i class="fas fa-handshake"></i>
+        <h3>🤝 Meet Our Founders</h3>
+        <div class="founders">
+          <a href="https://www.instagram.com/narender.thakur01" target="_blank"><i class="fab fa-instagram"></i> @narender.thakur01</a>
+          <a href="https://www.instagram.com/sunny00795" target="_blank"><i class="fab fa-instagram"></i> @sunny00795</a>
+        </div>
+        <p style="margin-top: 25px;"><i class="fas fa-clock" style="margin-right: 5px;"></i> <strong>Hours:</strong><br>11:00 AM – 9:00 PM (Thu–Tue)<br><span style="color: #e9b171;">Closed Wednesdays</span></p>
+      </div>
+      <div class="info-card">
+        <i class="fas fa-shopping-bag"></i>
+        <h3>🎉 Order Now</h3>
+        <p>Dine-In • Takeaway • Delivery</p>
+        <p style="margin-top: 15px; font-size: 0.95rem;"><i class="fas fa-check-circle" style="color: #e9b171; margin-right: 6px;"></i> Call Us for Orders<br><i class="fas fa-check-circle" style="color: #e9b171; margin-right: 6px;"></i> Professional Catering<br><i class="fas fa-check-circle" style="color: #e9b171; margin-right: 6px;"></i> Party Packages</p>
+        <a class="social-insta" href="https://www.instagram.com/the_panchtatv_cafe/?hl=en" target="_blank" style="margin-top: 20px;"><i class="fab fa-instagram"></i> Follow us</a>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <div class="container">
+      <p><i class="fas fa-copyright"></i> 2025 <strong>The Panchtatv Cafe</strong> — Savor the Flavor with Panchtatv Cafe!</p>
+      <p>100% Vegetarian Delights | <i class="fas fa-leaf"></i> Fresh & Delicious | Quality Assured</p>
+      <p style="margin-top: 12px; opacity: 0.8;">📍 Solan, Himachal Pradesh | 📞 +91 98161 00234</p>
+      <p style="margin-top: 10px; opacity: 0.7; font-size: 0.9rem;">#PanchtatvCafe #VegerarianFood #CafeLife</p>
+    </div>
+  </footer>
+
+  <script>
+    // Mobile Navigation Toggle
+    const hamburger = document.getElementById('hamburger');
+    const navLinks = document.getElementById('navLinks');
+    
+    hamburger.addEventListener('click', function() {
+      hamburger.classList.toggle('active');
+      navLinks.classList.toggle('active');
+    });
+
+    // Close menu when a link is clicked
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', function() {
+        hamburger.classList.remove('active');
+        navLinks.classList.remove('active');
+      });
+    });
+
+    // Category filter functionality with working filter
+    const tabs = document.querySelectorAll('.cat-btn');
+    const menuItems = document.querySelectorAll('.menu-item');
+
+    tabs.forEach(tab => {
+      tab.addEventListener('click', function() {
+        const filterValue = this.getAttribute('data-filter');
+        
+        // Update active tab
+        tabs.forEach(t => t.classList.remove('active'));
+        this.classList.add('active');
+        
+        // Filter menu items
+        menuItems.forEach(item => {
+          if (filterValue === 'all') {
+            item.style.display = 'flex';
+            setTimeout(() => item.style.opacity = '1', 10);
+          } else {
+            const itemCategory = item.getAttribute('data-category');
+            if (itemCategory === filterValue) {
+              item.style.display = 'flex';
+              setTimeout(() => item.style.opacity = '1', 10);
+            } else {
+              item.style.opacity = '0';
+              item.style.display = 'none';
+            }
+          }
+        });
+      });
+    });
+
+    // Add transition to menu items
+    menuItems.forEach(item => {
+      item.style.transition = 'opacity 0.3s ease';
+      item.style.opacity = '1';
+    });
+
+    // Smooth scroll behavior enhancement
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
