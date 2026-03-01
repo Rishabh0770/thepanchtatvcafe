@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Purchase Status - Failed</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+
+        .container {
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+            padding: 60px 40px;
+            max-width: 600px;
+            text-align: center;
+        }
+
+        .status-icon {
+            font-size: 5em;
+            margin-bottom: 20px;
+            animation: shake 0.5s;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px); }
+            75% { transform: translateX(10px); }
+        }
+
+        .header h1 {
+            color: #f5576c;
+            font-size: 2.2em;
+            margin-bottom: 10px;
+        }
+
+        .header p {
+            color: #666;
+            font-size: 1em;
+            margin-bottom: 30px;
+        }
+
+        .error-details {
+            background: #ffe5e5;
+            border-left: 4px solid #f5576c;
+            padding: 20px;
+            margin: 30px 0;
+            border-radius: 5px;
+            text-align: left;
+        }
+
+        .error-details h3 {
+            color: #f5576c;
+            margin-bottom: 10px;
+        }
+
+        .error-item {
+            padding: 10px;
+            margin: 10px 0;
+            background: white;
+            border-radius: 5px;
+            color: #333;
+        }
+
+        .error-item strong {
+            color: #f5576c;
+        }
+
+        .info-box {
+            background: #f0f4ff;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            text-align: left;
+        }
+
+        .info-box h4 {
+            color: #667eea;
+            margin-bottom: 10px;
+        }
+
+        .info-box ul {
+            margin-left: 20px;
+            color: #666;
+        }
+
+        .info-box li {
+            margin: 8px 0;
+        }
+
+        .button-group {
+            margin-top: 40px;
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            flex: 1;
+            min-width: 150px;
+            padding: 12px 25px;
+            font-size: 1em;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #f5576c 0%, #f093fb 100%);
+            color: white;
+            font-weight: bold;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(245, 87, 108, 0.4);
+        }
+
+        .btn-secondary {
+            background: #e9ecef;
+            color: #333;
+            font-weight: bold;
+        }
+
+        .btn-secondary:hover {
+            background: #dee2e6;
+            transform: translateY(-2px);
+        }
+
+        .timeline {
+            margin: 30px 0;
+            text-align: left;
+        }
+
+        .timeline-item {
+            padding: 15px;
+            margin: 10px 0;
+            border-left: 3px solid #f5576c;
+            background: #fafafa;
+        }
+
+        .timeline-item.failed {
+            border-left-color: #dc3545;
+            background: #ffe5e5;
+        }
+
+        .timeline-item h4 {
+            color: #f5576c;
+            margin-bottom: 5px;
+        }
+
+        .timeline-item p {
+            color: #666;
+            font-size: 0.9em;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="status-icon">❌</div>
+        <div class="header">
+            <h1>Purchase Failed</h1>
+            <p>Your domain and hosting purchase could not be completed</p>
+        </div>
+
+        <div class="error-details">
+            <h3>⚠️ Error Details</h3>
+            <div class="error-item">
+                <strong>Status:</strong> FAILED
+            </div>
+            <div class="error-item">
+                <strong>Error Code:</strong> PAYMENT_001
+            </div>
+            <div class="error-item">
+                <strong>Amount:</strong> ₹2,500/Year
+            </div>
+            <div class="error-item">
+                <strong>Reason:</strong> Payment processing failed. Please try again.
+            </div>
+        </div>
+
+        <div class="timeline">
+            <h3 style="color: #333; margin-bottom: 15px;">📋 Order Timeline</h3>
+            <div class="timeline-item">
+                <h4>✅ Step 1: Order Created</h4>
+                <p>Your order was successfully created</p>
+            </div>
+            <div class="timeline-item">
+                <h4>✅ Step 2: Validation Complete</h4>
+                <p>Domain and hosting details verified</p>
+            </div>
+            <div class="timeline-item failed">
+                <h4>❌ Step 3: Payment Processing Failed</h4>
+                <p>Payment gateway returned an error. Please retry with a valid payment method.</p>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h4>🔧 What You Can Do Next</h4>
+            <ul>
+                <li>Verify your payment method details</li>
+                <li>Try a different payment option</li>
+                <li>Contact our support team for assistance</li>
+                <li>Return to the purchase page and retry</li>
+            </ul>
+        </div>
+
+        <div class="button-group">
+            <button class="btn btn-primary" onclick="goBack()">🔙 Try Again</button>
+            <button class="btn btn-secondary" onclick="contactSupport()">📞 Contact Support</button>
+        </div>
+
+        <p style="color: #999; margin-top: 30px; font-size: 0.9em;">
+            Transaction ID: TXN-2026031200001
+        </p>
+    </div>
+
+    <script>
+        function goBack() {
+            window.location.href = 'domain.html';
+        }
+
+        function contactSupport() {
+            alert('Support Email: support@thepanchtatvcafe.com\n\nPhone: +91-XXXXXXXXXX\n\nWe will help you complete your purchase!');
+        }
+    </script>
+</body>
+</html>
